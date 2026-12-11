@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-204400-4E1D-HanceTwentyFourCellMeasurementContextuality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the four-dimensional Euclidean state space, let $e_1,\\ldots,e_4$ be the standard basis and set\n$$\nV=\\{\\pm e_i:1\\le i\\le4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.\n$$\nThe preparations are the vertices and their classical mixtures. Each of the twelve antipodal pairs $\\{v,-v\\}$ gives one sharp binary measurement. Its outcomes are indexed by $v$ and $-v$. The probability of the event indexed by $v$ on vertex $x$ is\n$$\np_v(x)=\\frac{1+v\\cdot x}{2}.\n$$\nInclude classical mixtures of measurement events. Write $K=\\{\\bot,\\top\\}\\sqcup V$ for the labels of the elementary events, using $\\bot$ and $\\top$ for the impossible and certain events, with probabilities $p_\\bot(x)=0$ and $p_\\top(x)=1$. An event obtained by classical randomization has a probability vector of weights $a=(a_e)_{e\\in K}$ and probability $p_a(x)=\\sum_{e\\in K}a_e p_e(x)$. Two such events are operationally equivalent when $p_a(x)=p_b(x)$ for every $x\\in V$. By linearity this tests every preparation mixture.\n\nDoes this subtheory admit a measurement-noncontextual ontological model as specified below? The Lean target is the existence of such a model.",
+          "title": "Is the twenty-four-cell subtheory measurement contextual?",
+          "value": "The question determines whether one can represent every operational equivalence of measurement events by a single response on the ontic space while reproducing the full statistics of the twenty-four-cell subtheory."
+        },
+        "zh": {
+          "statement": "在四维欧氏状态空间中，记 $e_1,\\ldots,e_4$ 为标准基，并令\n$$\nV=\\{\\pm e_i:1\\le i\\le4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.\n$$\n可用的制备是各顶点及其经典混合。十二个对跖点对 $\\{v,-v\\}$ 各定义一个尖锐二元测量，其两个结果分别以 $v$ 和 $-v$ 标记。顶点制备 $x$ 下，标记为 $v$ 的事件发生的概率为\n$$\np_v(x)=\\frac{1+v\\cdot x}{2}.\n$$\n允许对测量事件作经典混合。记 $K=\\{\\bot,\\top\\}\\sqcup V$ 为基本事件的标记集合，其中 $\\bot$ 和 $\\top$ 分别表示不可能事件和必然事件，概率为 $p_\\bot(x)=0$ 和 $p_\\top(x)=1$。经典随机化得到的事件由概率权重向量 $a=(a_e)_{e\\in K}$ 给出，概率为 $p_a(x)=\\sum_{e\\in K}a_e p_e(x)$。若对每个 $x\\in V$ 都有 $p_a(x)=p_b(x)$，则两个事件操作等价。由线性性，这涵盖了所有制备混合。\n\n这个子理论是否存在满足下列条件的测量非语境本体模型？Lean 目标为该模型的存在命题。",
+          "title": "二十四胞体子理论是否具有测量语境性？",
+          "value": "该问题判定能否在重现二十四胞体子理论全部统计的同时，为每一类操作等价的测量事件赋予同一本体响应。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonte R. Hance"
+        ],
+        "locator": "Page four, left column, in the section Polytopes, quasiprobabilities and contextuality, in the paragraph following Equation Two. Proposition Five and Theorem Six on page three specify the vertex preparations and the sharp measurements.",
+        "path": "README.md",
+        "prior_credit": "Hance posed the measurement question and proved preparation contextuality for the sharp twenty-four-cell subtheory. Hance cites the work of Schmid, Selby, Wolfe, Kunjwal and Spekkens and that of Selby, Wolfe, Schmid, Sainz and Rossi for linear program methods.",
+        "revision": "f7f943ec30348be69b85ab1d493dacc739ecb89b",
+        "sha256": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf"
+      },
+      "state": "preparing",
+      "target_digest": "7ef888f613a82f692501d8444c4304819585189dd8a42b854a96a607b3067f95"
+    }
+  }
 }
