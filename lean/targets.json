@@ -24,6 +24,30 @@
           "value": "该问题判定能否在重现二十四胞体子理论全部统计的同时，为每一类操作等价的测量事件赋予同一本体响应。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed response bounds allow deterministic responses. Single-event mixtures and zero weights are valid. A fair mixture of opposite outcomes is operationally equal to a fair mixture of the two constant events.",
+        "correspondence": {
+          "conclusion": "The Lean target asks for a model in which any pair of randomized events with equal operational probabilities in all vertex preparations have equal responses at every ontic point.",
+          "correspondence": "The sharp probability is the affine effect from page two. Convex mixing of vertices reduces operational equivalence to the vertex tests expressed by the final implication of the Lean target.",
+          "definitions": "The preparations are the four-dimensional twenty-four-cell vertices and their mixtures. Events are sharp binary outcomes and the two constant events, together with their classical mixtures.",
+          "hypotheses": "An ontological model assigns a probability measure to each vertex preparation and a measurable response in the closed unit interval to each sharp outcome. The responses obey binary normalization and reproduce the sharp probabilities.",
+          "reviewer": "site-review-FpPIGsmGaq0M7oBDXdC6D1-NpE2Ks4fmB1rOL_Oj96c",
+          "scope": "The source discusses the preparation visibility threshold and measurement contextuality in two separate clauses. This proposition gives the sharp measurement question the positive polarity of existence of a measurement-noncontextual model.",
+          "source_statement": "The measurement clause in the left column of page four asks whether the twenty-four-cell subtheory is measurement contextual. The sharp scenario is specified by Proposition Five and Theorem Six on page three."
+        },
+        "dependencies": "The source geometry and scenario come from Proposition Five and Theorem Six. The affine probability rule comes from the ball construction on page two. The target uses finite sums, measurable spaces, probability measures and the integral from Mathlib.",
+        "domains": "The finite vertex labels cover eight axis vertices and sixteen half sign vertices. There are twelve binary questions and twenty-six elementary event labels when the two constant events are included. The ontic space has a measurable structure.",
+        "evidence": {
+          "audit_sha256": "cf496b2c3a7a5cf18bc1f5e50d666a174d2d21560db549900502deb1ca49c6ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d53e282c8d4791ffe4cb16b62b78441b934cdd175c33c1747ff06651a0761e1f"
+        },
+        "nonvacuity": "The scenario has twenty-four distinct vertex preparations, nontrivial sharp probabilities including zero and one, and distinct weight vectors giving the same probability function. The preparation measures require total mass one.",
+        "preparer": "site-publication-f7f943ec30348be69b85ab1d493dacc739ecb89b",
+        "reviewer": "site-review-FpPIGsmGaq0M7oBDXdC6D1-NpE2Ks4fmB1rOL_Oj96c",
+        "source_sha256": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf",
+        "target_digest": "7ef888f613a82f692501d8444c4304819585189dd8a42b854a96a607b3067f95"
+      },
       "source": {
         "authors": [
           "Jonte R. Hance"
@@ -34,7 +58,7 @@
         "revision": "f7f943ec30348be69b85ab1d493dacc739ecb89b",
         "sha256": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ef888f613a82f692501d8444c4304819585189dd8a42b854a96a607b3067f95"
     }
   }
