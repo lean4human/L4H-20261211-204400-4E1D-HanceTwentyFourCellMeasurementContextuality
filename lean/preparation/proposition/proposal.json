@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the four-dimensional Euclidean state space, let $e_1,\\ldots,e_4$ be the standard basis and set\n$$\nV=\\{\\pm e_i:1\\le i\\le4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.\n$$\nThe preparations are the vertices and their classical mixtures. Each of the twelve antipodal pairs $\\{v,-v\\}$ gives one sharp binary measurement. Its outcomes are indexed by $v$ and $-v$. The probability of the event indexed by $v$ on vertex $x$ is",
+      "id": "vertices-and-sharp-measurements",
+      "lean_fragment": "  let Signs := Bool × Bool × Bool × Bool\n  let Vertex := (Fin 4 × Bool) ⊕ Signs\n  let Event := Bool ⊕ Vertex\n  let sign : Bool → ℝ := fun b => if b then 1 else -1\n  let vector : Vertex → Fin 4 → ℝ := fun\n    | .inl (i, b), j => if i = j then sign b else 0\n    | .inr s, j => ![sign s.1 / 2, sign s.2.1 / 2, sign s.2.2.1 / 2, sign s.2.2.2 / 2] j\n  let antipode : Vertex → Vertex := fun\n    | .inl (i, b) => .inl (i, !b)\n    | .inr s => .inr (!s.1, !s.2.1, !s.2.2.1, !s.2.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The preparations are the vertices and their classical mixtures. Each of the twelve antipodal pairs $\\{v,-v\\}$ gives one sharp binary measurement. Its outcomes are indexed by $v$ and $-v$. The probability of the event indexed by $v$ on vertex $x$ is\n$$\np_v(x)=\\frac{1+v\\cdot x}{2}.\n$$\nInclude classical mixtures of measurement events. Write $K=\\{\\bot,\\top\\}\\sqcup V$ for the labels of the elementary events, using $\\bot$ and $\\top$ for the impossible and certain events, with probabilities $p_\\bot(x)=0$ and $p_\\top(x)=1$. An event obtained by classical randomization has a probability vector of weights $a=(a_e)_{e\\in K}$ and probability $p_a(x)=\\sum_{e\\in K}a_e p_e(x)$. Two such events are operationally equivalent when $p_a(x)=p_b(x)$ for every $x\\in V$. By linearity this tests every preparation mixture.",
+      "id": "elementary-event-statistics",
+      "lean_fragment": "  let probability : Event → Vertex → ℝ := fun\n    | .inl b, _ => if b then 1 else 0\n    | .inr v, x =>\n      (1 + Finset.univ.sum (fun i : Fin 4 => vector v i * vector x i)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Include classical mixtures of measurement events. Write $K=\\{\\bot,\\top\\}\\sqcup V$ for the labels of the elementary events, using $\\bot$ and $\\top$ for the impossible and certain events, with probabilities $p_\\bot(x)=0$ and $p_\\top(x)=1$. An event obtained by classical randomization has a probability vector of weights $a=(a_e)_{e\\in K}$ and probability $p_a(x)=\\sum_{e\\in K}a_e p_e(x)$. Two such events are operationally equivalent when $p_a(x)=p_b(x)$ for every $x\\in V$. By linearity this tests every preparation mixture.",
+      "id": "classical-event-randomization",
+      "lean_fragment": "  let normalized : (Event → ℝ) → Prop := fun weights =>\n    (∀ e, 0 ≤ weights e) ∧ Finset.univ.sum weights = 1\n  let evaluate : (Event → ℝ) → Vertex → ℝ := fun weights x =>\n    Finset.univ.sum (fun e : Event => weights e * probability e x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this subtheory admit a measurement-noncontextual ontological model as specified below? The Lean target is the existence of such a model.\n\n## Source or original work\n\nJonte R. Hance, Why three? A two-level system with four mutually unbiased questions, first arXiv version, September 2026. The measurement contextuality question appears in the left column of page four, in the paragraph following the hexagon bound.\n\n## Definitions and assumptions\n\nA model consists of a measurable space $\\Omega$, a countably additive probability measure $\\mu_x$ on $\\Omega$ for each vertex preparation $x\\in V$, and a measurable response $\\xi_v:\\Omega\\to[0,1]$ for each vertex-labelled outcome $v\\in V$. For every $v\\in V$ and $\\omega\\in\\Omega$, require $\\xi_v(\\omega)+\\xi_{-v}(\\omega)=1$. For every $x,v\\in V$, require",
+      "id": "existence-and-measurable-model",
+      "lean_fragment": "  ∃ (Ω : Type) (m : MeasurableSpace Ω),\n    letI : MeasurableSpace Ω := m\n    ∃ (μ : Vertex → MeasureTheory.Measure Ω) (response : Vertex → Ω → ℝ),\n      let respond : Event → Ω → ℝ := fun\n        | .inl b, _ => if b then 1 else 0\n        | .inr v, ω => response v ω\n      (∀ x, MeasureTheory.IsProbabilityMeasure (μ x)) ∧\n      (∀ v, Measurable (response v)) ∧\n      (∀ v ω, 0 ≤ response v ω ∧ response v ω ≤ 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A model consists of a measurable space $\\Omega$, a countably additive probability measure $\\mu_x$ on $\\Omega$ for each vertex preparation $x\\in V$, and a measurable response $\\xi_v:\\Omega\\to[0,1]$ for each vertex-labelled outcome $v\\in V$. For every $v\\in V$ and $\\omega\\in\\Omega$, require $\\xi_v(\\omega)+\\xi_{-v}(\\omega)=1$. For every $x,v\\in V$, require",
+      "id": "antipodal-response-normalization",
+      "lean_fragment": "      (∀ v ω, 0 ≤ response v ω ∧ response v ω ≤ 1) ∧\n      (∀ v ω, response v ω + response (antipode v) ω = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A model consists of a measurable space $\\Omega$, a countably additive probability measure $\\mu_x$ on $\\Omega$ for each vertex preparation $x\\in V$, and a measurable response $\\xi_v:\\Omega\\to[0,1]$ for each vertex-labelled outcome $v\\in V$. For every $v\\in V$ and $\\omega\\in\\Omega$, require $\\xi_v(\\omega)+\\xi_{-v}(\\omega)=1$. For every $x,v\\in V$, require\n$$\n\\int_\\Omega \\xi_v(\\omega)\\,d\\mu_x(\\omega)=p_v(x).\n$$\nA classical mixture of preparations uses the corresponding mixture of the measures. The measures for vertex preparations may be chosen independently.",
+      "id": "reproduction-and-preparation-mixtures",
+      "lean_fragment": "      (∀ x, MeasureTheory.IsProbabilityMeasure (μ x)) ∧\n      (∀ v, Measurable (response v)) ∧\n      (∀ v ω, 0 ≤ response v ω ∧ response v ω ≤ 1) ∧\n      (∀ v ω, response v ω + response (antipode v) ω = 1) ∧\n      (∀ x v,\n        MeasureTheory.integral (μ x) (response v) = probability (.inr v) x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\xi_\\bot=0$ and $\\xi_\\top=1$ and define the response of a mixed event by $\\xi_a(\\omega)=\\sum_{e\\in K}a_e\\,\\xi_e(\\omega)$. For every pair of real weight vectors $a,b$ with nonnegative entries and with $\\sum_{e\\in K}a_e=\\sum_{e\\in K}b_e=1$, require\n$$\n\\bigl(\\forall x\\in V,\\ p_a(x)=p_b(x)\\bigr)\n\\ \\Longrightarrow\\ \n\\bigl(\\forall\\omega\\in\\Omega,\\ \\xi_a(\\omega)=\\xi_b(\\omega)\\bigr).\n$$",
+      "id": "pointwise-measurement-equivalence",
+      "lean_fragment": "      let respond : Event → Ω → ℝ := fun\n        | .inl b, _ => if b then 1 else 0\n        | .inr v, ω => response v ω\n      (∀ x, MeasureTheory.IsProbabilityMeasure (μ x)) ∧\n      (∀ v, Measurable (response v)) ∧\n      (∀ v ω, 0 ≤ response v ω ∧ response v ω ≤ 1) ∧\n      (∀ v ω, response v ω + response (antipode v) ω = 1) ∧\n      (∀ x v,\n        MeasureTheory.integral (μ x) (response v) = probability (.inr v) x) ∧\n      (∀ a b : Event → ℝ, normalized a → normalized b →\n        (∀ x : Vertex, evaluate a x = evaluate b x) →\n        ∀ ω : Ω,\n          Finset.univ.sum (fun e : Event => a e * respond e ω) =\n          Finset.univ.sum (fun e : Event => b e * respond e ω))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7f943ec30348be69b85ab1d493dacc739ecb89b",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a measurable ontological model that reproduces the sharp statistics and assigns equal pointwise responses to every pair of operationally equivalent randomized measurement events.",
+      "credit": "Jonte R. Hance posed this measurement question and established preparation contextuality for the sharp subtheory. His first arXiv version cites Schmid and colleagues and Selby and colleagues for linear programming methods.",
+      "motivation": "The twenty-four-cell geometry supplies a finite operational scenario in which distinct measurement procedures can produce the same probabilities on every allowed preparation.",
+      "statement": "In the four-dimensional Euclidean state space, let $e_1,\\ldots,e_4$ be the standard basis and set\n$$\nV=\\{\\pm e_i:1\\le i\\le4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.\n$$\nThe preparations are the vertices and their classical mixtures. Each of the twelve antipodal pairs $\\{v,-v\\}$ gives one sharp binary measurement. Its outcomes are indexed by $v$ and $-v$. The probability of the event indexed by $v$ on vertex $x$ is\n$$\np_v(x)=\\frac{1+v\\cdot x}{2}.\n$$\nInclude classical mixtures of measurement events. Write $K=\\{\\bot,\\top\\}\\sqcup V$ for the labels of the elementary events, using $\\bot$ and $\\top$ for the impossible and certain events, with probabilities $p_\\bot(x)=0$ and $p_\\top(x)=1$. An event obtained by classical randomization has a probability vector of weights $a=(a_e)_{e\\in K}$ and probability $p_a(x)=\\sum_{e\\in K}a_e p_e(x)$. Two such events are operationally equivalent when $p_a(x)=p_b(x)$ for every $x\\in V$. By linearity this tests every preparation mixture.\n\nDoes this subtheory admit a measurement-noncontextual ontological model as specified below? The Lean target is the existence of such a model.",
+      "title": "Is the twenty-four-cell subtheory measurement contextual?"
+    },
+    "zh": {
+      "contribution": "形式命题要求存在一个重现尖锐测量统计的可测本体模型，并要求任意一对操作等价的随机测量事件在每个本体点上具有相同响应。",
+      "credit": "乔恩特·R·汉斯提出这个测量问题，并证明了尖锐子理论的制备语境性。他在预印本首版引用施密德等人和塞尔比等人的工作说明线性规划方法。",
+      "motivation": "二十四胞体的几何结构给出一个有限的操作场景，其中不同的测量程序可以在每种允许的制备上产生相同的概率。",
+      "statement": "在四维欧氏状态空间中，记 $e_1,\\ldots,e_4$ 为标准基，并令\n$$\nV=\\{\\pm e_i:1\\le i\\le4\\}\\cup\\{s/2:s\\in\\{-1,1\\}^4\\}.\n$$\n可用的制备是各顶点及其经典混合。十二个对跖点对 $\\{v,-v\\}$ 各定义一个尖锐二元测量，其两个结果分别以 $v$ 和 $-v$ 标记。顶点制备 $x$ 下，标记为 $v$ 的事件发生的概率为\n$$\np_v(x)=\\frac{1+v\\cdot x}{2}.\n$$\n允许对测量事件作经典混合。记 $K=\\{\\bot,\\top\\}\\sqcup V$ 为基本事件的标记集合，其中 $\\bot$ 和 $\\top$ 分别表示不可能事件和必然事件，概率为 $p_\\bot(x)=0$ 和 $p_\\top(x)=1$。经典随机化得到的事件由概率权重向量 $a=(a_e)_{e\\in K}$ 给出，概率为 $p_a(x)=\\sum_{e\\in K}a_e p_e(x)$。若对每个 $x\\in V$ 都有 $p_a(x)=p_b(x)$，则两个事件操作等价。由线性性，这涵盖了所有制备混合。\n\n这个子理论是否存在满足下列条件的测量非语境本体模型？Lean 目标为该模型的存在命题。",
+      "title": "二十四胞体子理论是否具有测量语境性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204400-4E1D-HanceTwentyFourCellMeasurementContextuality",
+  "review_scope": {
+    "boundary_cases": "The closed response bounds allow deterministic responses. Single-event mixtures and zero weights are valid. A fair mixture of opposite outcomes is operationally equal to a fair mixture of the two constant events.",
+    "correspondence": {
+      "conclusion": "The Lean target asks for a model in which any pair of randomized events with equal operational probabilities in all vertex preparations have equal responses at every ontic point.",
+      "correspondence": "The sharp probability is the affine effect from page two. Convex mixing of vertices reduces operational equivalence to the vertex tests expressed by the final implication of the Lean target.",
+      "definitions": "The preparations are the four-dimensional twenty-four-cell vertices and their mixtures. Events are sharp binary outcomes and the two constant events, together with their classical mixtures.",
+      "hypotheses": "An ontological model assigns a probability measure to each vertex preparation and a measurable response in the closed unit interval to each sharp outcome. The responses obey binary normalization and reproduce the sharp probabilities.",
+      "reviewer": "site-review-FpPIGsmGaq0M7oBDXdC6D1-NpE2Ks4fmB1rOL_Oj96c",
+      "scope": "The source discusses the preparation visibility threshold and measurement contextuality in two separate clauses. This proposition gives the sharp measurement question the positive polarity of existence of a measurement-noncontextual model.",
+      "source_statement": "The measurement clause in the left column of page four asks whether the twenty-four-cell subtheory is measurement contextual. The sharp scenario is specified by Proposition Five and Theorem Six on page three."
+    },
+    "dependencies": "The source geometry and scenario come from Proposition Five and Theorem Six. The affine probability rule comes from the ball construction on page two. The target uses finite sums, measurable spaces, probability measures and the integral from Mathlib.",
+    "domains": "The finite vertex labels cover eight axis vertices and sixteen half sign vertices. There are twelve binary questions and twenty-six elementary event labels when the two constant events are included. The ontic space has a measurable structure.",
+    "nonvacuity": "The scenario has twenty-four distinct vertex preparations, nontrivial sharp probabilities including zero and one, and distinct weight vectors giving the same probability function. The preparation measures require total mass one.",
+    "preparer": "site-publication-f7f943ec30348be69b85ab1d493dacc739ecb89b",
+    "reviewer": "site-review-FpPIGsmGaq0M7oBDXdC6D1-NpE2Ks4fmB1rOL_Oj96c",
+    "source_sha256": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf",
+    "target_digest": "7ef888f613a82f692501d8444c4304819585189dd8a42b854a96a607b3067f95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonte R. Hance"
+    ],
+    "locator": "Page four, left column, in the section Polytopes, quasiprobabilities and contextuality, in the paragraph following Equation Two. Proposition Five and Theorem Six on page three specify the vertex preparations and the sharp measurements.",
+    "path": "README.md",
+    "prior_credit": "Hance posed the measurement question and proved preparation contextuality for the sharp twenty-four-cell subtheory. Hance cites the work of Schmid, Selby, Wolfe, Kunjwal and Spekkens and that of Selby, Wolfe, Schmid, Sainz and Rossi for linear program methods.",
+    "revision": "f7f943ec30348be69b85ab1d493dacc739ecb89b",
+    "sha256": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf"
+  },
+  "source_digest": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf",
+  "sources": {
+    "README.md": {
+      "sha256": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Signs := Bool × Bool × Bool × Bool\n  let Vertex := (Fin 4 × Bool) ⊕ Signs\n  let Event := Bool ⊕ Vertex\n  let sign : Bool → ℝ := fun b => if b then 1 else -1\n  let vector : Vertex → Fin 4 → ℝ := fun\n    | .inl (i, b), j => if i = j then sign b else 0\n    | .inr s, j => ![sign s.1 / 2, sign s.2.1 / 2, sign s.2.2.1 / 2, sign s.2.2.2 / 2] j\n  let antipode : Vertex → Vertex := fun\n    | .inl (i, b) => .inl (i, !b)\n    | .inr s => .inr (!s.1, !s.2.1, !s.2.2.1, !s.2.2.2)\n  let probability : Event → Vertex → ℝ := fun\n    | .inl b, _ => if b then 1 else 0\n    | .inr v, x =>\n      (1 + Finset.univ.sum (fun i : Fin 4 => vector v i * vector x i)) / 2\n  let normalized : (Event → ℝ) → Prop := fun weights =>\n    (∀ e, 0 ≤ weights e) ∧ Finset.univ.sum weights = 1\n  let evaluate : (Event → ℝ) → Vertex → ℝ := fun weights x =>\n    Finset.univ.sum (fun e : Event => weights e * probability e x)\n  ∃ (Ω : Type) (m : MeasurableSpace Ω),\n    letI : MeasurableSpace Ω := m\n    ∃ (μ : Vertex → MeasureTheory.Measure Ω) (response : Vertex → Ω → ℝ),\n      let respond : Event → Ω → ℝ := fun\n        | .inl b, _ => if b then 1 else 0\n        | .inr v, ω => response v ω\n      (∀ x, MeasureTheory.IsProbabilityMeasure (μ x)) ∧\n      (∀ v, Measurable (response v)) ∧\n      (∀ v ω, 0 ≤ response v ω ∧ response v ω ≤ 1) ∧\n      (∀ v ω, response v ω + response (antipode v) ω = 1) ∧\n      (∀ x v,\n        MeasureTheory.integral (μ x) (response v) = probability (.inr v) x) ∧\n      (∀ a b : Event → ℝ, normalized a → normalized b →\n        (∀ x : Vertex, evaluate a x = evaluate b x) →\n        ∀ ω : Ω,\n          Finset.univ.sum (fun e : Event => a e * respond e ω) =\n          Finset.univ.sum (fun e : Event => b e * respond e ω))\n",
+    "state": "preparing",
+    "target_digest": "7ef888f613a82f692501d8444c4304819585189dd8a42b854a96a607b3067f95"
+  },
+  "target_id": "proposition"
+}

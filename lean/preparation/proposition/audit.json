@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Axis vertices have a single coordinate of magnitude one and half sign vertices have four coordinates of magnitude one half.",
+      "clause": "vertices-and-sharp-measurements",
+      "conclusion": "Both endpoints of each pair are available as outcomes, with negation implemented by flipping the relevant signs.",
+      "definitions": "The left summand codes the eight signed basis vectors and the right summand codes the sixteen half sign vectors.",
+      "dependencies": "Proposition Five defines the three frames and Theorem Six takes their union as the preparation and sharp measurement scenario.",
+      "hypotheses": "The experiment uses these vertices and the twelve sharp binary questions associated with their opposite pairs.",
+      "nonvacuity": "The two families are disjoint and their twenty-four unit vectors partition into twelve distinct two-element antipodal pairs.",
+      "quantifiers": "The geometry uses four coordinate positions, either sign on each axis, and every string of four independent signs.",
+      "scope_and_credit": "Jonte R. Hance gives this geometry on page three and poses the measurement question for that subtheory on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An aligned direction gives probability one, its opposite gives zero, and an orthogonal direction gives one half.",
+      "clause": "elementary-event-statistics",
+      "conclusion": "The formula specifies the complete table of sharp probabilities at vertices and the two constant probabilities.",
+      "definitions": "A Boolean distinguishes the two constant events. The vertex case takes one plus the real Euclidean inner product and divides by two.",
+      "dependencies": "The affine effects on page two fix the probability rule. Their sharp directions are restricted by Theorem Six on page three.",
+      "hypotheses": "The real inner product is taken over four coordinates and the prepared vectors and sharp directions have unit norm.",
+      "nonvacuity": "Each sharp row has actual vertex labels and the two complementary outcomes sum to one for every preparation.",
+      "quantifiers": "The probability applies to every vertex preparation and every elementary event, including each orientation of an antipodal pair.",
+      "scope_and_credit": "The experiment in Hance’s measurement question uses sharp vertex statistics. The depolarized threshold in the preceding clause concerns preparations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit weight at a single event recovers that event, and zero coefficients permit any restricted subset of labels.",
+      "clause": "classical-event-randomization",
+      "conclusion": "The evaluated value for each mixture and each vertex is the operational probability used to test equivalence.",
+      "definitions": "Normalized tests all entries and the finite sum of weights, while evaluate takes the corresponding weighted sum of elementary probabilities.",
+      "dependencies": "Theorem Six includes classical mixtures. The page two affine rule is preserved by weighting the elementary event evaluations.",
+      "hypotheses": "The event domain is the finite disjoint union of the two constant events and the signed measurement outcomes.",
+      "nonvacuity": "Weight vectors for single outcomes and mixtures of constants or outcomes provide actual instances of the weight conditions.",
+      "quantifiers": "Each of two event mixtures may have arbitrary real weights subject separately to nonnegativity and a unit total.",
+      "scope_and_credit": "Hance gives the measurement scenario and poses its contextuality question. The finite weight vectors spell out its classical randomizations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Responses may attain zero or one. A finite discrete ontic space is among the spaces allowed by the existence quantifier.",
+      "clause": "existence-and-measurable-model",
+      "conclusion": "The positive Lean proposition asserts existence of a measurement-noncontextual model and includes the remaining conditions below this fragment.",
+      "definitions": "The probability measure predicate supplies unit total mass to a countably additive measure, and real measurable responses are bounded pointwise.",
+      "dependencies": "The definition uses Mathlib measures and measurable functions, with measurement noncontextuality supplied by the final condition.",
+      "hypotheses": "Each response is measurable and lies in the closed interval from zero to one. Preparation measures may be individually chosen.",
+      "nonvacuity": "There are twenty-four preparation measures of total mass one, so the model conditions cannot hold by an empty ontic space.",
+      "quantifiers": "The ontic type and its measurable structure are existential, along with a measure per vertex and a response per sharp outcome.",
+      "scope_and_credit": "Hance asks whether the subtheory is measurement contextual. Existence of the specified model answers that question in the noncontextual direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero response forces its complementary response to equal one, with the same conclusion when the orientation is reversed.",
+      "clause": "antipodal-response-normalization",
+      "conclusion": "The two responses for a fixed binary measurement sum to one at each ontic point.",
+      "definitions": "The antipode flips the axis sign or all four signs of a half sign vector, pairing the two outcomes of one question.",
+      "dependencies": "The binary outcomes are the complements of the sharp effects in the page two ball construction.",
+      "hypotheses": "Both responses in a given pair take values in the closed unit interval by the preceding pointwise bounds.",
+      "nonvacuity": "Each of the twelve questions has two distinct outcomes, and the probability measures require a nonempty model space.",
+      "quantifiers": "The same equality is required for every oriented outcome label and every point of the ontic space.",
+      "scope_and_credit": "This condition records the normalization of Hance’s binary questions and the separate final clause checks measurement equivalences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A preparation with unit weight on one vertex gives that same probability measure and its original sharp probabilities.",
+      "clause": "reproduction-and-preparation-mixtures",
+      "conclusion": "The integral matches the prescribed vertex probability. A preparation mixture extends it by the corresponding weighted mixture of the vertex measures.",
+      "definitions": "Lean integrates each measurable response against the countably additive probability measure for the selected vertex.",
+      "dependencies": "Integration is linear for finite mixtures of the bounded responses. Normalization gives the constant event probabilities as well.",
+      "hypotheses": "The response is measurable and bounded under a probability measure, which ensures integrability and permits finite linear mixing.",
+      "nonvacuity": "The vertex table includes certainty and impossibility for a direction on its aligned and opposite vertex preparations.",
+      "quantifiers": "The reproduction identity runs over every pair consisting of a vertex preparation and a sharp outcome.",
+      "scope_and_credit": "Theorem Six fixes the preparation domain. Any two equivalent mixtures may have distinct ontic measures in this measurement question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation includes mixtures with zero entries, constant events and equivalences between randomized outcomes of different questions.",
+      "clause": "pointwise-measurement-equivalence",
+      "conclusion": "The implication goes from equality of the operational evaluations to equality of the two pointwise mixed responses.",
+      "definitions": "The two constant responses are zero and one. Each randomized response is the finite weighted sum of all elementary responses.",
+      "dependencies": "Affinity makes the vertex test sufficient for all preparation mixtures. Pointwise equality expresses the identification required by measurement noncontextuality.",
+      "hypotheses": "The separate weight vectors have nonnegative entries and unit totals, and their operational probabilities must agree on every vertex.",
+      "nonvacuity": "A fair mixture of the two outcomes of a binary question and a fair mixture of the constant events have the same value on every vertex.",
+      "quantifiers": "The last implication takes every pair of normalized real event weights, tests all vertices, and concludes equality at every ontic point.",
+      "scope_and_credit": "Hance’s page four measurement clause concerns responses to equivalent measurement events. The other clause asks for the preparation noncontextuality threshold.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d53e282c8d4791ffe4cb16b62b78441b934cdd175c33c1747ff06651a0761e1f",
+  "repository": "lean4human/L4H-20261211-204400-4E1D-HanceTwentyFourCellMeasurementContextuality",
+  "reviewer_operation": "site-review-FpPIGsmGaq0M7oBDXdC6D1-NpE2Ks4fmB1rOL_Oj96c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hance’s first arXiv version introduces the affine ball effects on page two, specifies the three frames and their sharp binary questions on page three, and explicitly leaves the measurement contextuality of that subtheory open on page four. The frozen manuscript and Lean proposition preserve the full sharp vertex statistics, complement normalization, classical randomization and the requirement to identify all operationally equivalent measurement events pointwise. The separate visibility threshold concerns equivalences between preparations. The cross-polytope model in Appendix C covers a different operational scenario.",
+  "source_digest": "8e3e0d2b8748441ad7672a42196b33c081ce34cd98dddb466f98f3b6f0598adf",
+  "target_id": "proposition"
+}
